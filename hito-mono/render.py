@@ -1,10 +1,14 @@
 """Render Hito Mono font files and compare them with the upstream Geist source."""
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+import sys
+from PIL import Image, ImageFont
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from font_utils import STYLES as WEIGHTS
+from proof_utils import ProofDraw
 UI = ROOT.parent / 'hito-sans/fonts/HitoSans-Regular.ttf'
-STYLES = ['Regular', 'Medium', 'Semibold', 'Bold']
+STYLES = [style for weight, style in WEIGHTS]
 BG, FG, MUTED = '#F7F2E8', '#1C1F2A', '#656B61'
 
 
@@ -18,19 +22,19 @@ def ui(size):
 
 def main():
     (ROOT / 'proofs').mkdir(exist_ok=True)
-    im = Image.new('RGB', (1200, 1000), BG)
-    d = ImageDraw.Draw(im)
-    d.text((50, 40), 'Hito Mono · Version 0.1', font=ui(30), fill=MUTED)
+    im = Image.new('RGB', (1200, 300 + 160 * len(STYLES)), BG)
+    d = ProofDraw(im)
+    d.text((50, 40), 'Hito Mono · Version 0.2', font=ui(30), fill=MUTED)
     d.text((50, 110), 'hito.ai / HitoKey', font=font('Semibold', 64), fill=FG)
     for i, style in enumerate(STYLES):
         y = 240 + i * 160
         d.text((50, y), style, font=ui(24), fill=MUTED)
         d.text((50, y + 45), 'Il1 O0Q {} ->  git commit -S', font=font(style, 34), fill=FG)
-    d.text((50, 920), '600-unit cells · Literal operators · TTF / WOFF2 / WOFF', font=ui(24), fill=MUTED)
+    d.text((50, im.height - 65), '600-unit cells · Literal operators · TTF / WOFF2 / WOFF', font=ui(24), fill=MUTED)
     im.save(ROOT / 'proofs/brand-mono-preview.png')
 
     im = Image.new('RGB', (1600, 1000), BG)
-    d = ImageDraw.Draw(im)
+    d = ProofDraw(im)
     for row, (label, path) in enumerate([
         ('Geist Mono', ROOT / 'source/reference/GeistMono-Regular.ttf'),
         ('Hito Mono', ROOT / 'fonts/HitoMono-Regular.ttf'),
@@ -48,8 +52,8 @@ def main():
                    font=ImageFont.truetype(str(path), size), fill=FG, features=['-liga', '-calt'])
     im.save(ROOT / 'proofs/source-comparison.png')
 
-    im = Image.new('RGB', (1000, 1900), BG)
-    d = ImageDraw.Draw(im)
+    im = Image.new('RGB', (1000, 40 + 465 * len(STYLES)), BG)
+    d = ProofDraw(im)
     for row, style in enumerate(STYLES):
         y = 30 + row * 465
         d.text((40, y), 'Hito Mono / ' + style, font=ui(21), fill=MUTED)

@@ -1,0 +1,13 @@
+{
+  "family": "Inter",
+  "version": "4.001;git-66647c0bb",
+  "upstream_commit": "66647c0bbbe41a850d79d9c76fb13add3378940f",
+  "distribution_commit": "dbfdcd6cf817c18d0ea706577a40d9c490f2d821",
+  "url": "https://raw.githubusercontent.com/google/fonts/dbfdcd6cf817c18d0ea706577a40d9c490f2d821/ofl/inter/Inter%5Bopsz,wght%5D.ttf",
+  "file": "Inter-Variable.ttf",
+  "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+  "axes": {"wght": [100, 900], "opsz": [14, 32]},
+  "instance_optical_size": 14,
+  "compatibility": "All outlines and hmtx metrics match the bundled Inter Regular, Medium and Semibold instances after TrueType serialization.",
+  "license": "../OFL.txt"
+}

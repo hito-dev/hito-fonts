@@ -1,6 +1,6 @@
-# Hito Sans 0.1
+# Hito Sans 0.2
 
-A tailored branch of GroundState Sans 0.2 for **hito.ai**, **hitokey**, **HitoKey**, and **HitoAI**. Three weights: Regular 400, Medium 500, Semibold 600.
+A tailored branch of GroundState Sans 0.2 for **hito.ai**, **hitokey**, **HitoKey**, and **HitoAI**. Nine upright weights: Thin 100, ExtraLight 200, Light 300, Regular 400, Medium 500, Semibold 600, Bold 700, ExtraBold 800, Black 900.
 
 ## Direction
 
@@ -19,15 +19,15 @@ The wider capital I receives adjusted advances, precomposed accent placement, an
 
 ## Files
 
-- fonts/: nine font files — three weights in TTF, WOFF, WOFF2.
+- fonts/: 27 font files — nine weights in TTF, WOFF, WOFF2.
 - hito-sans.css: ready-to-use web font declarations.
 - specimen.html: offline interactive specimen with size, weight, and kerning controls.
 - hito-sans-specimen.png: all four requested names plus comparison with GroundState Sans.
 - hito-reading-accents.png: reading sizes and accent samples.
 - wordmarks/: six names, each as an outlined SVG and editable-text SVG.
 - build_hito.py, render_hito.py, validate_hito.py: reproducible build and validation.
-- source/: parent font binaries, reference Inter instances, and helper source.
-- design-changes.json, validation.json: exact changes and check results.
+- source/: pinned Inter variable source and provenance, regenerated parent font binaries, reference Inter instances, and helper source.
+- design-changes.json, validation.json, SHA256SUMS.json: exact changes, check results, and export hashes.
 - OFL.txt: original Inter attribution and SIL Open Font License.
 
 ## Wordmarks
@@ -59,23 +59,25 @@ Start with default letter spacing. The brand pairs already have custom kerning. 
 
 ## Validation
 
-All font formats reopen successfully and preserve the original character map. HarfBuzz shaping checks 497 Latin NFC/NFD accent cases per weight. The default-feature kerning deltas are verified against the parent family. A corpus of 4,624 letter pairs per weight is checked for new geometric overlaps. Above accents receive clearance checks; the wordmarks and 14–72 px specimens are visually reviewed.
+All font formats reopen successfully and preserve the original character map. Family names, weight classes and legacy style linking are checked. HarfBuzz shaping checks 497 Latin NFC/NFD accent cases per weight (4,473 total). The default-feature kerning deltas are verified against the parent family. A corpus of 4,624 letter pairs per weight is checked for new geometric overlaps. Above accents receive clearance checks; the wordmarks and 14–72 px specimens cover all nine weights.
 
 Geometric checks use sampled curves and do not prove universal readability or optimal spacing. The build retains inherited contour overlaps in some letters. Native Windows/macOS browser rendering has not been tested. The preview HTML is provided for local review.
 
-This release has three static text-size weights. It does not include true italics or new variable optical-size masters. Non-Latin forms are preserved where affected components are shared; they are not a newly designed Hito script system.
+This release has nine static text-size weights. It does not include true italics or new variable optical-size masters. Non-Latin forms are preserved where affected components are shared; they are not a newly designed Hito script system.
 
 ## Rebuild
 
-Python dependencies: fonttools, brotli, Pillow, uharfbuzz, shapely.
+Use the Python 3.12 environment and pinned dependencies in the [root README](../README.md#build-and-validate). From this directory:
 
     python build_hito.py
     python validate_hito.py
     python render_hito.py
 
-For proof rendering on macOS or Windows, change the Linux DejaVu Sans label-font path in `render_hito.py` to an installed font.
+Proof rendering uses bundled Hito Sans for labels and the shared HarfBuzz/FreeType renderer on all platforms.
 
-The GroundState Sans font files in source/ are the exact parent inputs. Their hashes are recorded in design-changes.json.
+`build_hito.py` first verifies the Inter source hash and regenerates the GroundState Sans parent inputs at optical size 14, then applies the Hito edits. It also writes CSS and export checksums. Parent hashes are recorded in `design-changes.json`; upstream version, URL and hash are in `source/provenance.json`. The pinned Inter version reproduces the original Regular, Medium and Semibold outlines and advances.
+
+Regular and Bold are style-linked. Other weights use separate legacy family names and share the **Hito Sans** typographic family.
 
 ## License and references
 
@@ -86,4 +88,3 @@ Font software remains under SIL Open Font License 1.1. Keep OFL.txt with redistr
 Product context reviewed:
 https://hito.ai/
 https://hito.ai/key/
-

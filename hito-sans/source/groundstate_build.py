@@ -2,7 +2,7 @@
 from pathlib import Path
 from copy import deepcopy
 from array import array
-import json, unicodedata
+import json, unicodedata, sys, hashlib
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.ttLib.tables.ttProgram import Program
@@ -12,9 +12,11 @@ from fontTools.ttLib.tables.otBase import ValueRecord
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 ROOT=Path(__file__).resolve().parent
-SOURCE=ROOT/'source/Inter.ttf'
+sys.path.insert(0,str(ROOT.parent.parent))
+from font_utils import STYLES
+SOURCE=ROOT/'Inter-Variable.ttf'
 FAMILY='GroundState Sans'
-WEIGHTS=[(400,'Regular'),(500,'Medium'),(600,'Semibold')]
+WEIGHTS=STYLES
 def shift(g,index,dx=0,dy=0):
     x,y=g.coordinates[index];g.coordinates[index]=(round(x+dx),round(y+dy))
 def replace_points(g,start,stop,points):
@@ -52,10 +54,13 @@ def add_kerning(f,deltas):
             feature.Feature.LookupCount=len(feature.Feature.LookupListIndex)
     return len(pairs)
 def build():
+    provenance=json.loads((ROOT/'provenance.json').read_text())
+    if hashlib.sha256(SOURCE.read_bytes()).hexdigest()!=provenance['sha256']:
+        raise ValueError('Inter variable source does not match its pinned SHA256')
     report=[]
     for weight,style in WEIGHTS:
         original=instantiateVariableFont(TTFont(SOURCE),{'wght':weight,'opsz':14},inplace=True)
-        original.flavor=None;original.save(ROOT/f'source/Inter-{style}.ttf')
+        original.flavor=None;original.recalcTimestamp=False;original.save(ROOT/f'Inter-{style}.ttf')
         f=deepcopy(original);glyf=f['glyf']
         # Some Cyrillic characters share Latin components. Detach their original
         # outlines so Latin customization does not silently redesign other scripts.
@@ -133,10 +138,8 @@ def build():
         for record in f['name'].names:
             if record.nameID in names:record.string=names[record.nameID].encode(record.getEncoding(),errors='replace')
         f['name'].setName('GroundState Sans 0.2. Custom G r a t S s c e f l details and additive kerning. Derived from Inter; SIL Open Font License 1.1.',10,3,1,0x409)
-        for ext,flavor in [('ttf',None),('woff','woff'),('woff2','woff2')]:
-            f.flavor=flavor;f.save(ROOT/f'fonts/GroundStateSans-{style}.{ext}')
+        f.flavor=None;f.recalcTimestamp=False;f.save(ROOT/f'GroundStateSans-{style}.ttf')
         report.append({'style':style,'weight':weight,'modified_base_glyphs':['G','r','a','t','S','s','c','e','f','l'],'spacing_deltas':width_deltas,'composite_advances_updated':len(affected),'non_latin_outlines_preserved':len(set(detached)),'expanded_kerning_pairs':count,'pair_deltas':deltas})
-    (ROOT/'design-changes.json').write_text(json.dumps(report,indent=2))
+    (ROOT/'groundstate-design-changes.json').write_text(json.dumps(report,indent=2))
     return report
 if __name__=='__main__':print(json.dumps(build(),indent=2))
-

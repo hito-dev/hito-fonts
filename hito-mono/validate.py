@@ -2,7 +2,7 @@
 from pathlib import Path
 from functools import lru_cache
 from itertools import product
-import json,unicodedata,string
+import json,unicodedata,string,sys
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.basePen import BasePen
@@ -11,6 +11,8 @@ from shapely.ops import unary_union
 from shapely.affinity import translate
 
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT.parent))
+from font_utils import STYLES,check_metadata
 class FlattenPen(BasePen):
     def __init__(self,gs):super().__init__(gs);self.rings=[];self.current=[]
     def _moveTo(self,p):self.current=[p]
@@ -55,7 +57,9 @@ def main():
       '!= == === !== <= >= -> => :: && || ++ -- // /* */',
       '.... ... .. ?? ?. ??= ** **= << >> >>> <=>',
       'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA 0123456789abcdef']
-    for change in json.loads((ROOT/'design-changes.json').read_text()):
+    changes=json.loads((ROOT/'design-changes.json').read_text())
+    assert [(c['weight'],c['style']) for c in changes]==STYLES
+    for change in changes:
         family=change['family'];style=change['style'];stem=family.replace(' ','')+'-'+style
         new=Font(ROOT/f'fonts/{stem}.ttf');old=Font(ROOT/f'source/reference/GeistMono-{style}.ttf')
         def check(ok,kind,detail=None):
@@ -65,8 +69,9 @@ def main():
         check(new.tt['post'].isFixedPitch==1,'fixed_pitch_flag')
         check(new.tt['name'].getDebugName(16)==family,'family_name')
         check(new.tt['OS/2'].usWeightClass==change['weight'],'weight')
-        for ext in ['woff','woff2']:
+        for ext in ['ttf','woff','woff2']:
             f=TTFont(ROOT/f'fonts/{stem}.{ext}');check(f.getBestCmap()==cm,'format_reload',ext)
+            for error in check_metadata(f,family,style,change['weight']):check(False,error,ext)
         ascii_chars=''.join(chr(i) for i in range(32,127));count=0
         for a,b in product(ascii_chars,repeat=2):
             shaped=new.shape(a+b)
@@ -107,10 +112,10 @@ def main():
           'minimum_above_accent_gap_units':round(min(clearances),2) if clearances else None,
           'outline_pair_checks':len(names)**2,'new_pair_collisions':collisions,'edited_bases_verified':edited,
           'formats_reloaded':['TTF','WOFF','WOFF2']})
-    report={'version':'0.1','results':results,'failures':failures,'limitations':[
+    report={'version':'0.2','results':results,'failures':failures,'limitations':[
       'Curve collision tests use sampled outlines.',
       'Raster proofs use FreeType/Pillow; macOS and Windows native rendering not tested.',
-      'Four upright static weights; no italics or custom variable-font output.',
+       'Nine upright static weights; no italics or custom variable-font output.',
       'Inherited stylistic alternatives may select original Geist forms.',
       'No font hint instructions; small-size appearance depends on rasterizer.',
       'Greek and Cyrillic reuse original Geist designs. No new character coverage.']}

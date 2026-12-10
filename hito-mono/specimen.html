@@ -5,8 +5,12 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#1f3529;font:16px/1.5 system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:48px 24px}header{margin-bottom:30px}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.035em;margin:12px 0}p{max-width:760px;color:#607065}small{letter-spacing:.13em}nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin:28px 0}label{display:flex;align-items:center;gap:10px}select,button{font:inherit;padding:7px 12px;background:transparent;border:1px solid #78917e;border-radius:5px;color:inherit}input{accent-color:#3c6c44}.grid{display:grid;grid-template-columns:1fr;gap:24px}.panel{background:#e5ece2;border-radius:14px;padding:26px;overflow:hidden}.panel h2{font:500 17px system-ui;margin:0 0 25px}.sample{font-size:var(--size,34px);font-weight:var(--weight,400);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;min-height:225px;outline-offset:6px}.proof{font-size:16px;overflow:auto;line-height:1.7;margin-top:25px}.hito{background:#1a2727;color:#f2f3ec}.weights{display:grid;gap:12px;margin-top:32px}.weights div{font-size:21px}footer{margin-top:32px;color:#65796a;font-size:14px}body.dark{background:#101817;color:#edf2e9}body.dark p,body.dark footer{color:#a4b5a7}body.dark .panel{background:#23352a}body.dark .hito{background:#263436}body.dark option{background:#1a2727}@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:25px 16px}}
 </style>
-<main><header><small>HITO MONO · VERSION 0.1</small><h1>Hito Mono</h1><p>Edit the sample to try your own text at different sizes and weights.</p></header>
-<nav><label>Size <input id="size" type="range" min="12" max="64" value="34"><output id="sizeout">34 px</output></label><label>Weight <select id="weight"><option value="400">Regular · 400</option><option value="500">Medium · 500</option><option value="600">Semibold · 600</option><option value="700">Bold · 700</option></select></label><button id="theme" type="button" aria-pressed="false">Dark background</button><button id="reset" type="button">Reset text</button></nav>
+<main><header><small>HITO MONO · VERSION 0.2</small><h1>Hito Mono</h1><p>Edit the sample to try your own text at different sizes and weights.</p></header>
+<nav><label>Size <input id="size" type="range" min="12" max="64" value="34"><output id="sizeout">34 px</output></label><label>Weight <select id="weight">
+<option value="100">Thin · 100</option><option value="200">ExtraLight · 200</option><option value="300">Light · 300</option>
+<option value="400" selected>Regular · 400</option><option value="500">Medium · 500</option><option value="600">Semibold · 600</option>
+<option value="700">Bold · 700</option><option value="800">ExtraBold · 800</option><option value="900">Black · 900</option>
+</select></label><button id="theme" type="button" aria-pressed="false">Dark background</button><button id="reset" type="button">Reset text</button></nav>
 <div class="grid"><section class="panel hito"><h2>Hito Mono</h2><div class="sample hito-mono" contenteditable="plaintext-only" role="textbox" aria-label="Hito sample" spellcheck="false">hito.ai
 hitokey / HitoKey
 HitoAI</div><pre class="proof hito-mono">action:  git commit
@@ -16,8 +20,12 @@ confirm: required
 Il1|  O0Q  2Z  5S  8B  rn m
 () [] {}  != == === -&gt; =&gt;
 à á â ã ä å ā ą  Ğ Ģ İ  ŕ ř ś š ș ť ţ
-Größe · déjà · ação · źródło · țară</pre><div class="weights hito-mono"><div style="font-weight:400">Regular 400 — HitoKey</div><div style="font-weight:500">Medium 500 — HitoKey</div><div style="font-weight:600">Semibold 600 — HitoKey</div><div style="font-weight:700">Bold 700 — HitoKey</div></div></section></div>
-<footer>Four upright weights · 600-unit text cells · Literal operators · Based on Geist Mono · SIL Open Font License 1.1</footer></main>
+Größe · déjà · ação · źródło · țară</pre><div class="weights hito-mono">
+<div style="font-weight:100">Thin 100 — HitoKey</div><div style="font-weight:200">ExtraLight 200 — HitoKey</div><div style="font-weight:300">Light 300 — HitoKey</div>
+<div style="font-weight:400">Regular 400 — HitoKey</div><div style="font-weight:500">Medium 500 — HitoKey</div><div style="font-weight:600">Semibold 600 — HitoKey</div>
+<div style="font-weight:700">Bold 700 — HitoKey</div><div style="font-weight:800">ExtraBold 800 — HitoKey</div><div style="font-weight:900">Black 900 — HitoKey</div>
+</div></section></div>
+<footer>Nine upright weights, 100–900 · 600-unit text cells · Literal operators · Based on Geist Mono · SIL Open Font License 1.1</footer></main>
 <script>
 const samples=[...document.querySelectorAll('.sample')], initial=samples.map(s=>s.textContent);
 document.querySelector('#size').addEventListener('input',e=>{document.documentElement.style.setProperty('--size',e.target.value+'px');document.querySelector('#sizeout').textContent=e.target.value+' px'});

@@ -1,4 +1,4 @@
-"""Build Hito Mono 0.1 from a pinned Geist Mono source.
+"""Build Hito Mono 0.2 from a pinned Geist Mono source.
 
 Run: python3 build.py. Inputs and original licenses are in source/.
 The advance widths and mark attachment anchors remain those of Geist Mono.
@@ -6,7 +6,7 @@ The advance widths and mark attachment anchors remain those of Geist Mono.
 from pathlib import Path
 from copy import deepcopy
 from array import array
-import json, unicodedata, hashlib
+import json, unicodedata, hashlib, sys
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.ttLib.tables.ttProgram import Program
@@ -16,7 +16,8 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
 ROOT=Path(__file__).resolve().parent
-STYLES=[(400,'Regular'),(500,'Medium'),(600,'Semibold'),(700,'Bold')]
+sys.path.insert(0,str(ROOT.parent))
+from font_utils import STYLES, metadata as set_metadata, export, package
 GS_TARGETS={'G','r','a','t','S','s','c','e','f','l'}
 HITO_TARGETS={'o','O','Q','H','K','k','A','I','uni0307','period'}
 
@@ -117,27 +118,24 @@ def remove_features(font,tags):
     table.FeatureList.FeatureRecord=[records[i] for i in keep];table.FeatureList.FeatureCount=len(keep)
 
 def metadata(f,family,style,weight):
-    compact=family.replace(' ','');legacy=family if style in ['Regular','Bold'] else family+' '+style
-    sub=style if style in ['Regular','Bold'] else 'Regular'
     copyright=f['name'].getDebugName(0) or ''
-    values={0:copyright+'; 2026 GroundState and Hito modifications.',1:legacy,2:sub,
-      3:f'{compact}-{style}-0.100',4:family+' '+style,5:'Version 0.100; Geist Mono derivative',
-      6:compact+'-'+style,16:family,17:style,18:family+' '+style,
-      10:f'{family} 0.1. Custom Latin details derived from Geist Mono. Fixed 600-unit text cells; coding ligatures disabled. SIL OFL 1.1.'}
-    f['name'].names=[r for r in f['name'].names if r.nameID not in {1,2,3,4,5,6,10,16,17,18,21,22,25}]
-    for id,val in values.items():
-        f['name'].setName(val,id,3,1,0x409)
-        f['name'].setName(val,id,1,0,0)
-    f['OS/2'].usWeightClass=weight
-    f['OS/2'].fsSelection=(f['OS/2'].fsSelection&~(1|32|64))|(32 if weight==700 else 64)
-    f['head'].macStyle=1 if weight==700 else 0;f['head'].fontRevision=.100
+    for platform,encoding in [(3,1),(1,0)]:
+        f['name'].setName(copyright+'; 2026 GroundState and Hito modifications.',0,platform,encoding,0x409 if platform==3 else 0)
+    set_metadata(f,family,style,weight,
+        f'{family} 0.2. Custom Latin details derived from Geist Mono. Fixed 600-unit text cells; coding ligatures disabled. SIL OFL 1.1.')
     f['post'].isFixedPitch=1
 
 def main():
     (ROOT/'fonts').mkdir(exist_ok=True);(ROOT/'source/reference').mkdir(exist_ok=True)
+    source=ROOT/'source/GeistMono-Variable.ttf'
+    provenance=json.loads((ROOT/'source/provenance.json').read_text())
+    expected=next(item['sha256'] for item in provenance['files'] if item['path'].endswith('.ttf'))
+    if hashlib.sha256(source.read_bytes()).hexdigest()!=expected:
+        raise ValueError('Geist Mono variable source does not match its pinned SHA256')
     reports=[]
     for weight,style in STYLES:
-        original=instantiateVariableFont(TTFont(ROOT/'source/GeistMono-Variable.ttf'),{'wght':weight},inplace=True)
+        original=instantiateVariableFont(TTFont(source),{'wght':weight},inplace=True)
+        original.recalcTimestamp=False
         original.save(ROOT/f'source/reference/GeistMono-{style}.ttf')
         for family in ['Hito Mono']:
             f=deepcopy(original);targets=GS_TARGETS|HITO_TARGETS
@@ -154,12 +152,12 @@ def main():
                 glyph=f['glyf'][n];glyph.recalcBounds(f['glyf'])
                 if hasattr(glyph,'xMin'):f['hmtx'][n]=(f['hmtx'][n][0],glyph.xMin)
             metadata(f,family,style,weight)
-            for ext,flavor in [('ttf',None),('woff2','woff2'),('woff','woff')]:
-                f.flavor=flavor;f.save(ROOT/f'fonts/{family.replace(" ","")}-{style}.{ext}')
+            export(f,ROOT,family,style)
             reports.append({'family':family,'style':style,'weight':weight,'edited_base_glyphs':sorted(targets),
               'preserved_other_script_glyphs':preserved,'advance_changes':0,'text_cell_units':600,'upm':1000,
               'coding_ligature_features_removed':['liga','ss11']})
     (ROOT/'design-changes.json').write_text(json.dumps(reports,indent=2))
+    package(ROOT,'Hito Mono','brand-mono.css',mono=True)
     print('Built',len(reports),'faces in TTF, WOFF2 and WOFF.')
 
 if __name__=='__main__':main()

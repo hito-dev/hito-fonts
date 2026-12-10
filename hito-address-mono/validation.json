@@ -1,0 +1,147 @@
+{
+  "family": "Hito Address Mono",
+  "version": "0.2",
+  "results": [
+    {
+      "font": "HitoAddressMono-Thin",
+      "weight": 100,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    {
+      "font": "HitoAddressMono-ExtraLight",
+      "weight": 200,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    {
+      "font": "HitoAddressMono-Light",
+      "weight": 300,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    {
+      "font": "HitoAddressMono-Regular",
+      "weight": 400,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    {
+      "font": "HitoAddressMono-Medium",
+      "weight": 500,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    {
+      "font": "HitoAddressMono-Semibold",
+      "weight": 600,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    {
+      "font": "HitoAddressMono-Bold",
+      "weight": 700,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    {
+      "font": "HitoAddressMono-ExtraBold",
+      "weight": 800,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    {
+      "font": "HitoAddressMono-Black",
+      "weight": 900,
+      "encoded_characters": 95,
+      "glyph_count": 96,
+      "text_advance_units": 600,
+      "mono_characters_verified": 85,
+      "sans_digits_verified": 10,
+      "ascii_pair_grid_checks": 27075,
+      "formats_reloaded": [
+        "TTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Printable ASCII only.",
+    "No native macOS/Windows installation tests.",
+    "Unhinted static upright fonts."
+  ]
+}

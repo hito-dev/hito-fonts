@@ -1,4 +1,4 @@
-"""Build Hito Sans 0.1 from the validated GroundState Sans 0.2 branch."""
+"""Build all nine Hito Sans weights through the GroundState Sans transformations."""
 from pathlib import Path
 from copy import deepcopy
 import sys,json,unicodedata,hashlib
@@ -7,9 +7,10 @@ from fontTools.ttLib.tables.ttProgram import Program
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT.parent))
+from font_utils import STYLES, metadata, export, package
 sys.path.insert(0,str(ROOT/'source'))
-from groundstate_build import shift,replace_points,base_root,add_kerning
-STYLES=[(400,'Regular'),(500,'Medium'),(600,'Semibold')]
+from groundstate_build import shift,replace_points,base_root,add_kerning,build as build_sources
 
 def square_bowl(g,start,end,amount=.12):
     """Push diagonal off-curve controls toward corners, retaining extrema."""
@@ -60,6 +61,7 @@ def anchors_for_I(f,dx):
             else:visit(st,lookup.LookupType)
 
 def build():
+    build_sources()
     reports=[]
     for weight,style in STYLES:
         src=ROOT/f'source/GroundStateSans-{style}.ttf'
@@ -124,15 +126,11 @@ def build():
             gg.recalcBounds(glyf)
             if hasattr(gg,'xMin'):
                 w,_=f['hmtx'][name];f['hmtx'][name]=(w,gg.xMin)
-        f['head'].fontRevision=.100
-        names={1:'Hito Sans',2:style,3:f'HitoSans-{style}-0.100',4:f'Hito Sans {style}',5:'Version 0.100; GroundState Sans / Inter derivative',6:f'HitoSans-{style}',16:'Hito Sans',17:style}
-        for rec in f['name'].names:
-            if rec.nameID in names:rec.string=names[rec.nameID].encode(rec.getEncoding(),errors='replace')
-        f['name'].setName('Hito Sans. Tailored for Hito, hito.ai, HitoKey and HitoAI. Derived from GroundState Sans 0.2 and Inter. SIL Open Font License 1.1.',10,3,1,0x409)
-        for ext,flavor in [('ttf',None),('woff','woff'),('woff2','woff2')]:
-            f.flavor=flavor;f.save(ROOT/f'fonts/HitoSans-{style}.{ext}')
+        metadata(f,'Hito Sans',style,weight,
+            'Hito Sans. Tailored for Hito, hito.ai, HitoKey and HitoAI. Derived from GroundState Sans 0.2 and Inter. SIL Open Font License 1.1.')
+        export(f,ROOT,'Hito Sans',style)
         reports.append({'style':style,'weight':weight,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'hito_modified_glyphs':sorted(targets),'new_glyph':'hito.dot','preserved_non_latin_glyphs':len(set(preserved)),'pair_deltas':deltas,'expanded_custom_pairs':pairs,'I_advance_delta':128,'I_anchor_shift':64})
     (ROOT/'design-changes.json').write_text(json.dumps(reports,indent=2))
-    print(json.dumps(reports,indent=2))
+    package(ROOT,'Hito Sans','hito-sans.css')
+    print('Built',len(reports),'Hito Sans faces in TTF, WOFF and WOFF2.')
 if __name__=='__main__':build()
-

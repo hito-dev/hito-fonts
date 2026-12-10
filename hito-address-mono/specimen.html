@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hito Address Mono — specimen</title>
+<link rel="stylesheet" href="hito-address-mono.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#17231f;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1250px;margin:auto;padding:48px 24px}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.03em}
+p{max-width:780px;color:#607065}nav{display:flex;flex-wrap:wrap;gap:24px;margin:30px 0}
+label{display:flex;align-items:center;gap:10px}select,button{font:inherit;padding:7px 12px;border:1px solid #78917e;border-radius:5px;background:transparent;color:inherit}
+.panel{background:#1a2727;color:#f2f3ec;border-radius:14px;padding:26px}
+.sample{font-size:var(--size,32px);font-weight:var(--weight,400);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px;outline-offset:6px}
+pre{overflow:auto;line-height:1.8}.weights{display:grid;gap:16px;margin-top:32px}.weights div{overflow-wrap:anywhere;font-size:23px}
+small,footer{color:#607065}footer{margin-top:32px}body.dark{background:#101817;color:#edf2e9}body.dark p,body.dark small,body.dark footer{color:#a4b5a7}
+body.dark option{background:#1a2727}
+</style>
+<main>
+<header><small>HITO ADDRESS MONO / VERSION 0.2</small><h1>Hito Address Mono</h1>
+<p>Hito Mono letters and punctuation. Hito Sans digits. Every character occupies the same 0.6-em cell.
+Printable ASCII only: A–Z, a–z, 0–9, punctuation, and space.</p></header>
+<nav>
+<label>Size <input id="size" type="range" min="12" max="72" value="32"><output id="sizeout">32 px</output></label>
+<label>Weight <select id="weight">
+<option value="100">Thin / 100</option><option value="200">ExtraLight / 200</option><option value="300">Light / 300</option>
+<option value="400" selected>Regular / 400</option><option value="500">Medium / 500</option><option value="600">Semibold / 600</option>
+<option value="700">Bold / 700</option><option value="800">ExtraBold / 800</option><option value="900">Black / 900</option>
+</select></label>
+<button id="theme" type="button" aria-pressed="false">Dark background</button>
+<button id="reset" type="button">Reset text</button>
+</nav>
+<section class="panel">
+<div id="sample" class="sample hito-address-mono" contenteditable="plaintext-only" role="textbox" aria-label="Address sample" spellcheck="false">0xAbCdEf0123456789
+hito.ai:443 / key-01
+Il1 O0Q 2Z 5S 8B</div>
+<pre class="hito-address-mono">ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+0123456789
+!"#$%&amp;'()*+,-./:;&lt;=&gt;?@[\]^_`{|}~
+
+0x0000000000000000000000000000000000000000
+0x1111111111111111111111111111111111111111
+0x8888888888888888888888888888888888888888</pre>
+</section>
+<section id="weights" class="weights hito-address-mono" aria-label="All weights"></section>
+<footer>Nine upright weights, 100–900 · 600-unit cells at 1000 units/em · TTF / WOFF / WOFF2 · SIL Open Font License 1.1.
+Characters outside printable ASCII use your application's fallback font.</footer>
+</main>
+<script>
+const sample=document.querySelector('#sample'),initial=sample.textContent;
+document.querySelector('#size').addEventListener('input',e=>{document.documentElement.style.setProperty('--size',e.target.value+'px');document.querySelector('#sizeout').textContent=e.target.value+' px'});
+document.querySelector('#weight').addEventListener('change',e=>document.documentElement.style.setProperty('--weight',e.target.value));
+document.querySelector('#theme').addEventListener('click',e=>{const dark=document.body.classList.toggle('dark');e.target.setAttribute('aria-pressed',dark);e.target.textContent=dark?'Light background':'Dark background'});
+document.querySelector('#reset').addEventListener('click',()=>sample.textContent=initial);
+for(const option of document.querySelector('#weight').options){const row=document.createElement('div');row.style.fontWeight=option.value;row.textContent=option.textContent+' / 0xAbCdEf0123456789';document.querySelector('#weights').append(row)}
+</script>
+</html>

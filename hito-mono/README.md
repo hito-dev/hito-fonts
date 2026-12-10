@@ -1,4 +1,4 @@
-# Hito Mono — 0.1
+# Hito Mono — 0.2
 
 A monospace companion to Hito Sans, based on Geist Mono. Hito Mono adds subtly squared o/O/Q bowls, rounded-square dots, a raised H bridge, chamfered K/k feet, a lower A crossbar and narrower bars on I.
 
@@ -6,9 +6,9 @@ GroundState fonts live in the separate [GroundState repository](https://github.c
 
 ## Included
 
-- Four upright faces: Regular (400), Medium (500), Semibold (600), Bold (700).
+- Nine upright faces: Thin (100), ExtraLight (200), Light (300), Regular (400), Medium (500), Semibold (600), Bold (700), ExtraBold (800), Black (900).
 - TTF for desktop installation; WOFF2 and WOFF for web embedding.
-- `brand-mono.css`: all four web font declarations and example classes.
+- `brand-mono.css`: all nine web font declarations and example classes.
 - `specimen.html`: offline specimen with editable sample text, size and weight controls, and light/dark mode. Keep it beside the CSS and fonts folder.
 - Three rendered proofs in `proofs/`: overview, source comparison, and small-size/accent checks.
 - Python build, validation and proof-rendering scripts; pinned upstream variable font; original licenses and provenance.
@@ -17,7 +17,7 @@ GroundState fonts live in the separate [GroundState repository](https://github.c
 
 On macOS, select the TTF files in `fonts/`, open them in Font Book, and install. Choose **Hito Mono** in your app. Restart apps if the families do not appear immediately.
 
-Regular and Bold use standard style linking. Medium and Semibold have separate legacy family names for older applications, while modern applications can group all four weights under the typographic family.
+Regular and Bold use standard style linking. Other weights have separate legacy family names for older applications, while modern applications can group all nine weights under the typographic family.
 
 ## Web use
 
@@ -53,30 +53,27 @@ The original slashed zero, barred capital I, and distinct lowercase l and numera
 
 `validation.json` records checks on the exported fonts:
 
-- 4 faces and all 3 export formats loaded successfully.
-- 36,100 printable-ASCII pair shaping checks; every character stays on the 600-unit grid.
-- 1,068 Latin NFC/NFD equivalence checks.
+- 9 faces and all 3 export formats loaded successfully, with weight and style-linking metadata checked.
+- 81,225 printable-ASCII pair shaping checks; every character stays on the 600-unit grid.
+- 2,403 Latin NFC/NFD equivalence checks.
 - Mark clearances and selected Latin/accented neighbor collisions checked against the source.
 - All original Unicode mappings and advances preserved.
 - Every intended base-glyph edit verified against the source.
 - Actual font raster proofs reviewed at 12–68 px.
 
-These are **version 0.1 development fonts**. Raster proofs use FreeType; macOS and Windows native rendering and installation have not been tested. Hint instructions are removed. Four static upright weights are supplied; no italics or custom variable-font output. The upstream variable font under `source/` is a rebuild input, not a branded variable release. Inherited stylistic alternatives can select original Geist forms. Existing Greek and Cyrillic designs are preserved; this project does not add language coverage.
+These are **version 0.2 development fonts**. Raster proofs use HarfBuzz and FreeType; macOS and Windows native rendering and installation have not been tested. Hint instructions are removed. Nine static upright weights are supplied; no italics or custom variable-font output. The upstream variable font under `source/` is a rebuild input, not a branded variable release. Inherited stylistic alternatives can select original Geist forms. Existing Greek and Cyrillic designs are preserved; this project does not add language coverage.
 
 ## Rebuild
 
-Use Python 3.12 and the dependency versions recorded in `requirements.txt`:
+Use the Python 3.12 environment described in the [root README](../README.md#build-and-validate). From this directory:
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-python3 build.py
-python3 validate.py
-python3 render.py
+python build.py
+python validate.py
+python render.py
 ```
 
-`render.py` uses the bundled Hito Sans for proof labels. HarfBuzz-backed Pillow text rendering is needed for the comparison proof.
+`build.py` verifies the pinned Geist source hash and generates all fonts, CSS, checksums and static references. `render.py` uses the bundled Hito Sans for labels and the shared HarfBuzz/FreeType renderer; Pillow does not need libraqm.
 
 ## Source and license
 
