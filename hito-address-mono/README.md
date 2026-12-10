@@ -1,6 +1,12 @@
-# Hito Address Mono — 0.201
+# Hito Address Mono — 0.202
 
-A font combining **Hito Mono letters and punctuation** with **Hito Sans digits**, with monospaced letters and digits and half-width numeric separators.
+A font combining **Hito Mono letters and punctuation** with **Hito Sans tabular (`tnum`) digits**, with monospaced letters and digits and half-width numeric separators.
+
+## Preview
+
+![Hito Address Mono tabular digits, source comparison and character grid](proofs/digits-and-grid.png)
+
+[All nine weights](proofs/all-weights.png) · [Half-width number separators](proofs/number-separators.png)
 
 ## Included
 
@@ -13,7 +19,7 @@ A font combining **Hito Mono letters and punctuation** with **Hito Sans digits**
 
 Exactly 96 encoded characters: **U+0020–U+007E** (A–Z, a–z, 0–9, all ASCII punctuation and space) plus **U+202F NARROW NO-BREAK SPACE**, and an unencoded missing-glyph symbol. No accented letters or other scripts are included.
 
-Letters, punctuation and regular space retain Hito Mono's shapes. Period and comma are recentered into half-width cells without shrinking their shapes. Digits come from the corresponding Hito Sans weight, with the baseline and cap height matched to Mono. All digits share a horizontal scale at each weight and are centered individually; Bold through Black are narrowed enough to retain at least 20 units of sidebearing. The zero is Hito Sans's **unslashed zero**.
+Letters, punctuation and regular space retain Hito Mono's shapes. Period and comma are recentered into half-width cells without shrinking their shapes. Digits come from the corresponding Hito Sans weight's **tabular (`tnum`) glyphs**, with the baseline and cap height matched to Mono. All digits share a horizontal scale at each weight and are centered individually; heavy weights are narrowed as needed to retain at least 20 units of sidebearing. The zero is Hito Sans's **unslashed zero** and the **1 has a bottom bar**. These shapes are baked into the default digits; consumers do not need to enable `tnum`.
 
 At 1000 units/em, letters, digits, regular space and other punctuation advance **600 units (0.6 em)**. Period `.`, comma `,`, and U+202F advance **300 units (0.3 em)**. Font metadata identifies the mixed advances rather than claiming fixed pitch. Kerning, ligatures and alternate substitutions are absent from the font itself. Out-of-range characters use the application's fallback fonts.
 
@@ -47,7 +53,7 @@ Open `specimen.html` locally to try all weights, reading sizes and light/dark ba
 - Exact ASCII-plus-U+202F coverage; 600-unit text advances and 300-unit separator advances.
 - Preserved Mono outlines and placement for 83 non-digit ASCII characters; translated period/comma shapes.
 - Empty narrow-space glyph and an exact 1:2 narrow/regular-space width ratio.
-- All ten transformed Sans digit outlines, centering and cap-height scale.
+- All ten transformed Sans tabular digit outlines, actual `tnum` source selection, centering and cap-height scale; the 1 is verified to differ from the proportional form.
 - Horizontal and vertical outline bounds.
 - Font names, weight classes, mixed-pitch flags, attribution and style linking.
 - **248,832 character-pair shaping checks**, including U+202F, with kerning, ligature and tabular-number features requested, plus 108 formatted-number sample checks.

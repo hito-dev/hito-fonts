@@ -22,7 +22,7 @@ def main():
     ui = lambda size: font('Hito Sans', 'Regular', size)
     im = Image.new('RGB', (1400, 140 + 180 * len(STYLES)), BG)
     draw = ProofDraw(im)
-    draw.text((50, 35), 'Hito Address Mono / 0.201 / all nine weights', font=ui(32), fill=FG)
+    draw.text((50, 35), 'Hito Address Mono / 0.202 / all nine weights', font=ui(32), fill=FG)
     for row, (weight, style) in enumerate(STYLES):
         y = 110 + row * 180
         draw.text((50, y), f'{style} / {weight}', font=ui(21), fill=MUTED)
@@ -36,8 +36,10 @@ def main():
     draw.text((50, 30), 'Digit sources and the fixed-width grid', font=ui(32), fill=FG)
     for row, family in enumerate(['Hito Sans', 'Hito Mono', 'Hito Address Mono']):
         y = 100 + row * 170
-        draw.text((50, y), family + ' / Regular', font=ui(22), fill=MUTED)
-        draw.text((50, y + 35), '0123456789  Il1 O0Q', font=font(family, 'Regular', 64), fill=FG)
+        label = family + (' / tabular digits (tnum)' if family == 'Hito Sans' else '') + ' / Regular'
+        draw.text((50, y), label, font=ui(22), fill=MUTED)
+        draw.text((50, y + 35), '0123456789  Il1 O0Q', font=font(family, 'Regular', 64), fill=FG,
+                  features=['tnum', '-pnum'] if family == 'Hito Sans' else [])
     y = 640
     draw.text((50, y), '600-unit cells / 48 px / Regular', font=ui(22), fill=MUTED)
     for row, text in enumerate(['0123456789ABCDEF', '0x1234abcdABCDEF', 'Il1O0Q2Z5S8B|[]']):

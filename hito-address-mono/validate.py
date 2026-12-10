@@ -64,6 +64,17 @@ def main():
         mono = TTFont(ROOT.parent / f'hito-mono/fonts/HitoMono-{style}.ttf')
         sans = TTFont(ROOT.parent / f'hito-sans/fonts/HitoSans-{style}.ttf')
         mc, sc = mono.getBestCmap(), sans.getBestCmap()
+        source_shaper = hb.Font(hb.Face((ROOT.parent / f'hito-sans/fonts/HitoSans-{style}.ttf').read_bytes()))
+        source_digits = {}
+        for char in '0123456789':
+            buf = hb.Buffer()
+            buf.add_str(char)
+            buf.guess_segment_properties()
+            hb.shape(source_shaper, buf, {'tnum': True, 'pnum': False})
+            assert len(buf.glyph_infos) == 1
+            source_digits[char] = sans.getGlyphOrder()[buf.glyph_infos[0].codepoint]
+        check(change['digit_source_feature'] == 'tnum'
+              and change['digit_source_glyphs'] == source_digits, 'tabular_source_selection')
         new = TTFont(ROOT / f'fonts/{stem}.ttf')
         cm = new.getBestCmap()
         check(set(cm) == set(range(32, 127)) | {0x202F}, 'exact_coverage')
@@ -77,8 +88,11 @@ def main():
                 check(sy == mono['OS/2'].sCapHeight / sans['OS/2'].sCapHeight,
                       'digit_cap_height', char)
                 check(0 < sx <= sy and xy == yx == dy == 0, 'digit_transform', char)
-                check(equivalent(recording(new, cm[cp]), recording(sans, sc[cp], transform)),
-                      'sans_digit_outline', char)
+                check(equivalent(recording(new, cm[cp]), recording(sans, source_digits[char], transform)),
+                      'sans_tabular_digit_outline', char)
+                if char == '1':
+                    check(not equivalent(recording(new, cm[cp]), recording(sans, sc[cp], transform)),
+                          'tabular_one_differs_from_proportional_one')
                 g = new['glyf'][cm[cp]]
                 check(abs(g.xMin + g.xMax - 600) <= 1, 'centered_digit', char)
                 check(g.xMin >= 20 and g.xMax <= 580, 'digit_sidebearings', char)
@@ -149,7 +163,7 @@ def main():
             'pair_grid_checks': pair_count, 'number_sample_checks': 12,
             'formats_reloaded': ['TTF', 'WOFF', 'WOFF2'],
         })
-    report = {'family': FAMILY, 'version': '0.201', 'results': results, 'failures': failures,
+    report = {'family': FAMILY, 'version': '0.202', 'results': results, 'failures': failures,
               'limitations': ['Printable ASCII and U+202F only.', 'No native macOS/Windows installation tests.',
                               'Unhinted static upright fonts.']}
     (ROOT / 'validation.json').write_text(json.dumps(report, indent=2) + '\n')

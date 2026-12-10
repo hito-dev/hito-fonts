@@ -6,13 +6,21 @@ Hito Sans, Hito Mono and Hito Address Mono for Hito apps, websites and documents
 | --- | --- | --- | --- |
 | Hito Sans 0.2 | 100–900 | TTF, WOFF, WOFF2 | [hito-sans](hito-sans/) |
 | Hito Mono 0.2 | 100–900 | TTF, WOFF, WOFF2 | [hito-mono](hito-mono/) |
-| Hito Address Mono 0.201 | 100–900 | TTF, WOFF, WOFF2 | [hito-address-mono](hito-address-mono/) |
+| Hito Address Mono 0.202 | 100–900 | TTF, WOFF, WOFF2 | [hito-address-mono](hito-address-mono/) |
 
 Each family includes nine upright weights: **Thin 100, ExtraLight 200, Light 300, Regular 400, Medium 500, Semibold 600, Bold 700, ExtraBold 800, Black 900**. There are 81 distributable font files in total.
 
-Address Mono contains printable ASCII (U+0020–U+007E) plus U+202F NARROW NO-BREAK SPACE: English letters, punctuation and regular space from Hito Mono, with digits from Hito Sans. Text uses 0.6-em cells; periods, commas and U+202F use half-width 0.3-em cells for compact numeric formatting.
+Address Mono contains printable ASCII (U+0020–U+007E) plus U+202F NARROW NO-BREAK SPACE: English letters, punctuation and regular space from Hito Mono, with tabular (`tnum`) digits from Hito Sans, including the bottom-bar 1. Text uses 0.6-em cells; periods, commas and U+202F use half-width 0.3-em cells for compact numeric formatting.
 
 These are development releases. The family READMEs describe design changes, checks and known limitations. No GitHub release or version tag has been created by this import.
+
+## Address Mono preview
+
+Hito Sans tabular digits, including the bottom-bar **1**, combined with Hito Mono letters.
+
+![Hito Address Mono tabular digits, source comparison and character grid](hito-address-mono/proofs/digits-and-grid.png)
+
+[All nine weights](hito-address-mono/proofs/all-weights.png) · [Half-width number separators](hito-address-mono/proofs/number-separators.png)
 
 ## Use
 
