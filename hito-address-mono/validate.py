@@ -1,4 +1,4 @@
-"""Check coverage, source outlines, metadata, exports and every ASCII pair."""
+"""Check coverage, source outlines, exports and full/half-width separator shaping."""
 from io import BytesIO
 from itertools import product
 from pathlib import Path
@@ -47,7 +47,9 @@ def main():
     results, failures = [], []
     changes = json.loads((ROOT / 'design-changes.json').read_text())
     assert [(c['weight'], c['style']) for c in changes] == STYLES
-    chars = ''.join(chr(cp) for cp in range(32, 127))
+    chars = ''.join(chr(cp) for cp in range(32, 127)) + '\u202f'
+    def advance(char):
+        return 300 if char in '.,\u202f' else 600
     for change in changes:
         style, weight = change['style'], change['weight']
         stem = 'HitoAddressMono-' + style
@@ -64,8 +66,8 @@ def main():
         mc, sc = mono.getBestCmap(), sans.getBestCmap()
         new = TTFont(ROOT / f'fonts/{stem}.ttf')
         cm = new.getBestCmap()
-        check(set(cm) == set(range(32, 127)), 'exact_ascii_coverage')
-        check(len(new.getGlyphOrder()) == 96, 'no_extra_glyphs')
+        check(set(cm) == set(range(32, 127)) | {0x202F}, 'exact_coverage')
+        check(len(new.getGlyphOrder()) == 97, 'no_extra_glyphs')
         check(all(not new['glyf'][n].isComposite() for n in new.getGlyphOrder()), 'self_contained_outlines')
         for char in chars:
             cp = ord(char)
@@ -81,6 +83,14 @@ def main():
                 check(abs(g.xMin + g.xMax - 600) <= 1, 'centered_digit', char)
                 check(g.xMin >= 20 and g.xMax <= 580, 'digit_sidebearings', char)
                 check(recording(new, cm[cp]) != recording(mono, mc[cp]), 'digit_replaced', char)
+            elif char in '.,':
+                check(equivalent(recording(new, cm[cp]),
+                                 recording(mono, mc[cp], (1, 0, 0, 1, -150, 0))),
+                      'punctuation_recentered_without_redesign', char)
+                g = new['glyf'][cm[cp]]
+                check(abs(g.xMin + g.xMax - 300) <= 1, 'centered_punctuation', char)
+            elif cp == 0x202F:
+                check(not recording(new, cm[cp]), 'narrow_space_empty')
             else:
                 check(recording(new, cm[cp]) == recording(mono, mc[cp]), 'mono_outline_preserved', char)
         pair_count = 0
@@ -89,8 +99,13 @@ def main():
             for error in check_metadata(font, FAMILY, style, weight):
                 check(False, error, ext)
             check(font.getBestCmap() == cm, 'format_cmap', ext)
-            check(font['post'].isFixedPitch == 1, 'fixed_pitch', ext)
-            check(all(advance == 600 for advance, lsb in font['hmtx'].metrics.values()), 'all_advances', ext)
+            check(font['post'].isFixedPitch == 0 and font['OS/2'].panose.bProportion != 9,
+                  'mixed_pitch_metadata', ext)
+            check(font['hmtx']['.notdef'][0] == 600, 'missing_glyph_advance', ext)
+            check(all(font['hmtx'][name][0] == advance(chr(cp)) for cp, name in cm.items()),
+                  'character_advances', ext)
+            check(font['hmtx'][cm[0x202F]][0] * 2 == font['hmtx'][cm[32]][0],
+                  'space_width_ratio', ext)
             check(not any(tag in font for tag in ('GSUB', 'GPOS', 'kern')), 'no_layout_overrides', ext)
             check(font['head'].unitsPerEm == 1000, 'units_per_em', ext)
             check('Geist' in font['name'].getDebugName(0) and 'Inter' in font['name'].getDebugName(0),
@@ -99,7 +114,7 @@ def main():
                 check(recording(font, name) == recording(new, name), 'format_outline', [ext, cp])
                 g = font['glyf'][name]
                 if hasattr(g, 'xMin'):
-                    check(0 <= g.xMin <= g.xMax <= 600, 'cell_bounds', [ext, chr(cp)])
+                    check(0 <= g.xMin <= g.xMax <= advance(chr(cp)), 'cell_bounds', [ext, chr(cp)])
                     check(-font['OS/2'].usWinDescent <= g.yMin <= g.yMax <= font['OS/2'].usWinAscent,
                           'vertical_bounds', [ext, chr(cp)])
             # HarfBuzz takes sfnt bytes; decompress web exports before shaping.
@@ -114,21 +129,32 @@ def main():
                 buf.guess_segment_properties()
                 hb.shape(shaper, buf, {'kern': True, 'liga': True, 'calt': True, 'tnum': True})
                 check(len(buf.glyph_infos) == 2 and all(g.codepoint for g in buf.glyph_infos)
-                      and all((p.x_advance, p.y_advance, p.x_offset, p.y_offset) == (600, 0, 0, 0)
-                              for p in buf.glyph_positions), 'ascii_pair_grid', [ext, a + b])
+                      and all((p.x_advance, p.y_advance, p.x_offset, p.y_offset) == (advance(c), 0, 0, 0)
+                              for c, p in zip(a + b, buf.glyph_positions)), 'pair_grid', [ext, a + b])
                 pair_count += 1
+            for text in ['1\u202f234\u202f567.89', '1\u202f234\u202f567,89', '1 234 567.89', '1,234,567.89']:
+                buf = hb.Buffer()
+                buf.add_str(text)
+                buf.guess_segment_properties()
+                hb.shape(shaper, buf)
+                check(len(buf.glyph_infos) == len(text)
+                      and all(g.codepoint for g in buf.glyph_infos)
+                      and [p.x_advance for p in buf.glyph_positions] == [advance(c) for c in text],
+                      'number_separator_sample', [ext, text])
         results.append({
             'font': stem, 'weight': weight, 'encoded_characters': len(cm),
             'glyph_count': len(new.getGlyphOrder()), 'text_advance_units': 600,
-            'mono_characters_verified': 85, 'sans_digits_verified': 10,
-            'ascii_pair_grid_checks': pair_count, 'formats_reloaded': ['TTF', 'WOFF', 'WOFF2'],
+            'separator_advance_units': 300, 'mono_characters_verified': 83,
+            'recentered_punctuation_verified': 2, 'sans_digits_verified': 10,
+            'pair_grid_checks': pair_count, 'number_sample_checks': 12,
+            'formats_reloaded': ['TTF', 'WOFF', 'WOFF2'],
         })
-    report = {'family': FAMILY, 'version': '0.2', 'results': results, 'failures': failures,
-              'limitations': ['Printable ASCII only.', 'No native macOS/Windows installation tests.',
+    report = {'family': FAMILY, 'version': '0.201', 'results': results, 'failures': failures,
+              'limitations': ['Printable ASCII and U+202F only.', 'No native macOS/Windows installation tests.',
                               'Unhinted static upright fonts.']}
     (ROOT / 'validation.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'faces': len(results), 'failures': failures,
-                      'ascii_pair_checks': sum(r['ascii_pair_grid_checks'] for r in results)}))
+                      'pair_checks': sum(r['pair_grid_checks'] for r in results)}))
     if failures:
         raise SystemExit(1)
 

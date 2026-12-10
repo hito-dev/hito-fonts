@@ -1,4 +1,4 @@
-"""Build printable ASCII from Hito Mono, replacing digits with Hito Sans outlines."""
+"""Build Address Mono with Sans digits and half-width numeric separators."""
 from pathlib import Path
 import hashlib
 import json
@@ -17,6 +17,7 @@ from font_utils import STYLES, metadata, export, package
 
 FAMILY = 'Hito Address Mono'
 CELL = 600
+HALF_CELL = 300
 DIGIT_MARGIN = 20
 COPYRIGHT = (
     'Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font). '
@@ -50,6 +51,7 @@ def build():
             bounds[char] = pen.bounds
         sx = min(sy, (CELL - 2 * DIGIT_MARGIN) / max(b[2] - b[0] for b in bounds.values()))
         cmap = {cp: mc[cp] for cp in range(32, 127)}
+        cmap[0x202F] = 'uni202F'
         order = ['.notdef'] + list(cmap.values())
         glyphs = {'.notdef': outline(mono, '.notdef')}
         transforms = {}
@@ -61,12 +63,17 @@ def build():
                 transform = (sx, 0, 0, sy, dx, 0)
                 glyphs[name] = outline(sans, sc[cp], transform)
                 transforms[char] = list(transform)
+            elif char in '.,':
+                glyphs[name] = outline(mono, name, (1, 0, 0, 1, -HALF_CELL / 2, 0))
+            elif cp == 0x202F:
+                glyphs[name] = outline(mono, mc[32])
             else:
                 glyphs[name] = outline(mono, name)
         metrics = {}
         for name, glyph in glyphs.items():
             glyph.recalcBounds(glyphs)
-            metrics[name] = (CELL, getattr(glyph, 'xMin', 0))
+            advance = HALF_CELL if name in (mc[46], mc[44], 'uni202F') else CELL
+            metrics[name] = (advance, getattr(glyph, 'xMin', 0))
         fb = FontBuilder(1000, isTTF=True)
         fb.setupGlyphOrder(order)
         fb.setupCharacterMap(cmap)
@@ -90,14 +97,16 @@ def build():
             fsSelection=os2.fsSelection,
         )
         fb.font['OS/2'].panose.bFamilyType = 2
-        fb.font['OS/2'].panose.bProportion = 9
-        fb.setupPost(isFixedPitch=1)
+        # Half-width separators make this a mixed-pitch font.
+        fb.font['OS/2'].panose.bProportion = 0
+        fb.setupPost(isFixedPitch=0)
         font = fb.font
         font['head'].created = mono['head'].created
         font['head'].modified = max(mono['head'].modified, sans['head'].modified)
         metadata(font, FAMILY, style, weight,
-                 'Printable ASCII only. Hito Mono letters, punctuation and space; '
-                 'Hito Sans digits fitted to 600-unit cells at 1000 units/em. SIL OFL 1.1.')
+                 'Printable ASCII plus U+202F narrow no-break space. Hito Mono letters and '
+                 'Hito Sans digits in 600-unit cells; period, comma and U+202F use 300 units. '
+                 '1000 units/em. SIL OFL 1.1.', version='0.201')
         export(font, ROOT, FAMILY, style)
         reports.append({
             'family': FAMILY, 'style': style, 'weight': weight,
@@ -105,14 +114,17 @@ def build():
                 str(p.relative_to(ROOT.parent)): hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in (mono_path, sans_path)
             },
-            'unicode_range': ['U+0020', 'U+007E'], 'encoded_characters': 95,
+            'unicode_ranges': ['U+0020-007E', 'U+202F'], 'encoded_characters': 96,
             'text_cell_units': CELL, 'upm': 1000,
+            'half_width_characters': ['U+002C', 'U+002E', 'U+202F'],
+            'separator_advance_units': HALF_CELL,
+            'punctuation_translation_units': -HALF_CELL / 2,
             'letters_punctuation_space': 'Hito Mono', 'digits': 'Hito Sans',
             'digit_transforms': transforms, 'minimum_digit_sidebearing': DIGIT_MARGIN,
-            'layout': 'No kerning, substitutions or ligatures; one cell per ASCII character.',
+            'layout': 'No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators.',
         })
     (ROOT / 'design-changes.json').write_text(json.dumps(reports, indent=2) + '\n')
-    package(ROOT, FAMILY, 'hito-address-mono.css', mono=True, ascii_only=True)
+    package(ROOT, FAMILY, 'hito-address-mono.css', mono=True, unicode_range='U+0020-007E, U+202F')
     print('Built', len(reports), FAMILY, 'faces in TTF, WOFF and WOFF2.')
 
 

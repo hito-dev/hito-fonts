@@ -1,6 +1,6 @@
-# Hito Address Mono — 0.2
+# Hito Address Mono — 0.201
 
-A fixed-width ASCII font combining **Hito Mono letters and punctuation** with **Hito Sans digits**.
+A font combining **Hito Mono letters and punctuation** with **Hito Sans digits**, with monospaced letters and digits and half-width numeric separators.
 
 ## Included
 
@@ -11,11 +11,13 @@ A fixed-width ASCII font combining **Hito Mono letters and punctuation** with **
 
 ## Characters and spacing
 
-Exactly 95 encoded characters: **U+0020–U+007E** (A–Z, a–z, 0–9, all ASCII punctuation and space), plus an unencoded missing-glyph symbol. No accented letters or other scripts are included.
+Exactly 96 encoded characters: **U+0020–U+007E** (A–Z, a–z, 0–9, all ASCII punctuation and space) plus **U+202F NARROW NO-BREAK SPACE**, and an unencoded missing-glyph symbol. No accented letters or other scripts are included.
 
-Letters, punctuation and space retain Hito Mono's outlines and positioning. Digits come from the corresponding Hito Sans weight, with the baseline and cap height matched to Mono. All digits share a horizontal scale at each weight and are centered individually; Bold through Black are narrowed enough to retain at least 20 units of sidebearing. The zero is Hito Sans's **unslashed zero**.
+Letters, punctuation and regular space retain Hito Mono's shapes. Period and comma are recentered into half-width cells without shrinking their shapes. Digits come from the corresponding Hito Sans weight, with the baseline and cap height matched to Mono. All digits share a horizontal scale at each weight and are centered individually; Bold through Black are narrowed enough to retain at least 20 units of sidebearing. The zero is Hito Sans's **unslashed zero**.
 
-Every glyph advances **600 units at 1000 units/em (0.6 em)**. Kerning, ligatures and alternate substitutions are absent from the font itself, so equal-width behavior does not depend on CSS. Out-of-range characters use the application's fallback fonts and are not guaranteed to match this grid.
+At 1000 units/em, letters, digits, regular space and other punctuation advance **600 units (0.6 em)**. Period `.`, comma `,`, and U+202F advance **300 units (0.3 em)**. Font metadata identifies the mixed advances rather than claiming fixed pitch. Kerning, ligatures and alternate substitutions are absent from the font itself. Out-of-range characters use the application's fallback fonts.
+
+Use the new space for number grouping: **`1 234 567.89`** or **`1 234 567,89`**. In HTML write `1&#x202F;234&#x202F;567.89`; in JavaScript use `"1\u202F234\u202F567.89"`. It is exactly half the regular space width. Its Unicode no-break behavior is interpreted by the host application's text layout.
 
 ## Use
 
@@ -42,15 +44,16 @@ Open `specimen.html` locally to try all weights, reading sizes and light/dark ba
 
 `validation.json` checks all nine weights in all three formats:
 
-- Exact ASCII coverage and 600-unit advances, including space.
-- Preserved Mono outlines for all 85 non-digit characters.
+- Exact ASCII-plus-U+202F coverage; 600-unit text advances and 300-unit separator advances.
+- Preserved Mono outlines and placement for 83 non-digit ASCII characters; translated period/comma shapes.
+- Empty narrow-space glyph and an exact 1:2 narrow/regular-space width ratio.
 - All ten transformed Sans digit outlines, centering and cap-height scale.
 - Horizontal and vertical outline bounds.
-- Font names, weight classes, fixed-pitch flags, attribution and style linking.
-- **243,675 ASCII-pair shaping checks** with kerning, ligature and tabular-number features requested.
+- Font names, weight classes, mixed-pitch flags, attribution and style linking.
+- **248,832 character-pair shaping checks**, including U+202F, with kerning, ligature and tabular-number features requested, plus 108 formatted-number sample checks.
 - Export outline parity and input hashes.
 
-`proofs/all-weights.png` shows all nine weights; `proofs/digits-and-grid.png` compares the source digits, cell alignment and 12–36 px samples. Proofs use HarfBuzz and FreeType. These are unhinted development fonts; native macOS/Windows installation has not been tested.
+`proofs/all-weights.png` shows all nine weights; `proofs/digits-and-grid.png` compares the source digits, cell alignment and 12–36 px samples. `proofs/number-separators.png` compares regular and narrow number grouping across all nine weights. Proofs use HarfBuzz and FreeType. These are unhinted development fonts; native macOS/Windows installation has not been tested.
 
 ## Rebuild
 

@@ -7,13 +7,20 @@
       "hito-mono/fonts/HitoMono-Thin.ttf": "afc5edce3fec27b6cde820444e5c8f46b4b5812f954f07b38650bf9f51a810f4",
       "hito-sans/fonts/HitoSans-Thin.ttf": "a2f056ddcd4be82e260e168e7f5877e011130be14e06e063b40f0e4a043f4b15"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -99,7 +106,7 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   },
   {
     "family": "Hito Address Mono",
@@ -109,13 +116,20 @@
       "hito-mono/fonts/HitoMono-ExtraLight.ttf": "94a957996cdc9a3a1e6c0bd3778d9ce939e8dce1ee91dc91c23f5c415a2ce661",
       "hito-sans/fonts/HitoSans-ExtraLight.ttf": "18f766beb8cca6edd103b54e4ab9c17206ac00a6c7639ff8beb822a501ba0e95"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -201,7 +215,7 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   },
   {
     "family": "Hito Address Mono",
@@ -211,13 +225,20 @@
       "hito-mono/fonts/HitoMono-Light.ttf": "8815e727ffc7501e94dba876e1c03fed0ab1386ff0bc0d48c8d4a871e7925c27",
       "hito-sans/fonts/HitoSans-Light.ttf": "a7e7181214c9e06db0e7fc4ed981cada0e9bcca5c22c1391f51b213114c0a091"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -303,7 +324,7 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   },
   {
     "family": "Hito Address Mono",
@@ -313,13 +334,20 @@
       "hito-mono/fonts/HitoMono-Regular.ttf": "b99cb2eae92b0e3dfb5a70f57e17728018e95908e4a3a02e3084db112f6ba54e",
       "hito-sans/fonts/HitoSans-Regular.ttf": "a64eceda1817fe7a4dd9ed970da0c7a73b11ce0cba80bd95fc61a05d46044191"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -405,7 +433,7 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   },
   {
     "family": "Hito Address Mono",
@@ -415,13 +443,20 @@
       "hito-mono/fonts/HitoMono-Medium.ttf": "e8005e27fd249555ee33780867d304648745ab0c717e67b660156015be20b2d7",
       "hito-sans/fonts/HitoSans-Medium.ttf": "9bf928070f9e29637f5ede7f0b7bd4f49bf4e5f5d1bef3d02de86c1bdb9424d1"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -507,7 +542,7 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   },
   {
     "family": "Hito Address Mono",
@@ -517,13 +552,20 @@
       "hito-mono/fonts/HitoMono-Semibold.ttf": "9a83eb6adb6347c863254518320204daf9527f0c19b73236c59103127dc3db8f",
       "hito-sans/fonts/HitoSans-Semibold.ttf": "8cc1ce70345ddd15e308df5e03904dcc46b39ea7c61fb4d8f3c68545749eef67"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -609,7 +651,7 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   },
   {
     "family": "Hito Address Mono",
@@ -619,13 +661,20 @@
       "hito-mono/fonts/HitoMono-Bold.ttf": "e91fde58c195c30731014d0d2fa960683d9d4bfdb9b40abd3d21fe40d15f5739",
       "hito-sans/fonts/HitoSans-Bold.ttf": "961876d839a3b4a0db8f80869db7eca8a3380bfc5f93d72997806ee183dbb30e"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -711,7 +760,7 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   },
   {
     "family": "Hito Address Mono",
@@ -721,13 +770,20 @@
       "hito-mono/fonts/HitoMono-ExtraBold.ttf": "4b9670c2ffcef166fd644478bac6c3f1d91f98140c4f3f6c33a9aa83576ca593",
       "hito-sans/fonts/HitoSans-ExtraBold.ttf": "6069400a6b2b727acdf161723b464e18147c128e511c274bb233b452bb5f6a02"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -813,7 +869,7 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   },
   {
     "family": "Hito Address Mono",
@@ -823,13 +879,20 @@
       "hito-mono/fonts/HitoMono-Black.ttf": "87680d94b8656f83f999c8f8658a14c4ee5df5de752577475c301eb7a7d2c730",
       "hito-sans/fonts/HitoSans-Black.ttf": "031b76169b4628b39b02a192dab869b80428dde95e31f75da9b1413ceb0eab27"
     },
-    "unicode_range": [
-      "U+0020",
-      "U+007E"
+    "unicode_ranges": [
+      "U+0020-007E",
+      "U+202F"
     ],
-    "encoded_characters": 95,
+    "encoded_characters": 96,
     "text_cell_units": 600,
     "upm": 1000,
+    "half_width_characters": [
+      "U+002C",
+      "U+002E",
+      "U+202F"
+    ],
+    "separator_advance_units": 300,
+    "punctuation_translation_units": -150.0,
     "letters_punctuation_space": "Hito Mono",
     "digits": "Hito Sans",
     "digit_transforms": {
@@ -915,6 +978,6 @@
       ]
     },
     "minimum_digit_sidebearing": 20,
-    "layout": "No kerning, substitutions or ligatures; one cell per ASCII character."
+    "layout": "No kerning, substitutions or ligatures; 600-unit cells with 300-unit numeric separators."
   }
 ]

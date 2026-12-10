@@ -22,7 +22,7 @@ def main():
     ui = lambda size: font('Hito Sans', 'Regular', size)
     im = Image.new('RGB', (1400, 140 + 180 * len(STYLES)), BG)
     draw = ProofDraw(im)
-    draw.text((50, 35), 'Hito Address Mono / 0.2 / all nine weights', font=ui(32), fill=FG)
+    draw.text((50, 35), 'Hito Address Mono / 0.201 / all nine weights', font=ui(32), fill=FG)
     for row, (weight, style) in enumerate(STYLES):
         y = 110 + row * 180
         draw.text((50, y), f'{style} / {weight}', font=ui(21), fill=MUTED)
@@ -56,7 +56,20 @@ def main():
                       font=font('Hito Address Mono', style, size), fill=FG)
             yy += size + 15
     im.save(ROOT / 'proofs/digits-and-grid.png')
-    print('Rendered Address Mono weight, source, grid and reading-size proofs.')
+    im = Image.new('RGB', (1400, 130 + 190 * len(STYLES)), BG)
+    draw = ProofDraw(im)
+    draw.text((50, 30), 'Half-width period, comma and narrow no-break space', font=ui(30), fill=FG)
+    for row, (weight, style) in enumerate(STYLES):
+        y = 110 + row * 190
+        draw.text((50, y), f'{style} / {weight}', font=ui(21), fill=MUTED)
+        draw.text((50, y + 34), '1\u202f234\u202f567.89   1\u202f234\u202f567,89',
+                  font=font('Hito Address Mono', style, 38), fill=FG)
+        draw.text((50, y + 95), '1 234 567.89',
+                  font=font('Hito Address Mono', style, 38), fill=FG)
+        draw.text((440, y + 105), 'Regular spaces (600 units); row above uses U+202F (300).',
+                  font=ui(20), fill=MUTED)
+    im.save(ROOT / 'proofs/number-separators.png')
+    print('Rendered Address Mono weight, source, grid, number-separator and reading-size proofs.')
 
 
 if __name__ == '__main__':
